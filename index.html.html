@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qureo Pro | خدمة تقفيل شباتر Qureo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 32px 26px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .feature-item {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .feature-item span {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .prices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .price-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 16px 12px;
+      border-radius: 14px;
+      text-align: center;
+      border: 2px solid #1e293b;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .price-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .price-card.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+
+    .save-tag {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      color: #070b14;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price-card h3 {
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .price-card .amount {
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .price-card .desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .account-box, .payment-box {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .payment-box {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    .account-box-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-item {
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .pay-item .pay-name {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .pay-item .pay-num {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      direction: ltr;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .extra-accounts {
+      display: none;
+    }
+
+    .extra-accounts.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .account-box .form-group:last-child,
+    .payment-box .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: rgba(7, 11, 20, 0.75);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-left: 44px;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      width: auto;
+    }
+
+    .toggle-pass:hover {
+      color: #38bdf8;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 6px;
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #result {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* شاشة الشكر */
+    .thank-you-screen {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .thank-you-screen.show {
+      display: block;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(74, 222, 128, 0.15);
+      border: 2px solid #4ade80;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 18px;
+    }
+
+    .thank-you-screen h2 {
+      font-size: 24px;
+      color: #4ade80;
+      margin-bottom: 10px;
+    }
+
+    .thank-you-screen p {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #22c55e;
+      color: #070b14;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      transition: 0.2s;
+    }
+
+    .wa-btn:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .new-order-btn {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .new-order-btn:hover {
+      color: #fff;
+      border-color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- واجهة الفورم الرئيسية -->
+    <div id="mainFormView">
+      <div class="header">
+        <div class="badge">لطلاب أولى وتانية ثانوي 🇪🇬</div>
+        <h1>تقفيل شباتر منصة Qureo</h1>
+        <p>إنجاز الـ 42 شابتر بالكامل بدقة 100% وفي أقل من يوم</p>
+      </div>
+
+      <div class="features">
+        <div class="feature-item">
+          <span>⚡</span>
+          تسليم سريع
+        </div>
+        <div class="feature-item">
+          <span>🎯</span>
+          دقة 100%
+        </div>
+        <div class="feature-item">
+          <span>🔒</span>
+          سرية تامة
+        </div>
+      </div>
+
+      <form id="orderForm">
+        <input type="hidden" name="access_key" value="a36a66e5-dd81-4465-ae4a-797a644572b3" />
+        <input type="hidden" name="subject" value="طلب جديد - خدمة Qureo" />
+        <input type="hidden" name="الباقة" id="selectedPackage" value="حساب فردي (100ج)" />
+
+        <span class="section-title">اختار الباقة المناسبة ليك:</span>
+        <div class="prices">
+          <div class="price-card active" id="singleCard" onclick="selectPackage('single')">
+            <h3>حساب فردي</h3>
+            <div class="amount">100 ج</div>
+            <div class="desc">تقفيل 42 شابتر كاملين</div>
+          </div>
+          <div class="price-card" id="friendsCard" onclick="selectPackage('friends')">
+            <div class="save-tag">وفّر 50 جنيه 🔥</div>
+            <h3>عرض الصحاب</h3>
+            <div class="amount">250 ج</div>
+            <div class="desc">3 حسابات مع بعض</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>اسم الطالب (صاحب الطلب)</label>
+          <input type="text" id="studentName" name="الاسم" placeholder="مثال: أحمد محمد" required />
+        </div>
+
+        <div class="form-group">
+          <label>رقم الواتساب للتواصل</label>
+          <input type="tel" name="رقم_الواتساب" placeholder="01xxxxxxxxx" required />
+        </div>
+
+        <!-- الحساب الأول -->
+        <div class="account-box">
+          <div class="account-box-title" id="acc1Title">👤 بيانات الحساب</div>
+          <div class="form-group">
+            <label>إيميل المنصة (Username)</label>
+            <input type="text" name="إيميل_الحساب_الأول" placeholder="اكتب الإيميل الموحد أو اسم المستخدم" required />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور (Password)</label>
+            <div class="password-wrapper">
+              <input type="password" id="pass1" name="باسورد_الحساب_الأول" placeholder="اكتب كلمة المرور" required />
+              <button type="button" class="toggle-pass" onclick="togglePassword('pass1')">👁️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- الحسابين الإضافيين (عرض الصحاب) -->
+        <div class="extra-accounts" id="extraAccounts">
+          <div class="account-box">
+            <div class="account-box-title">👤 بيانات الحساب الثاني</div>
+            <div class="form-group">
+              <label>إيميل المنصة (Username)</label>
+              <input type="text" class="extra-input" name="إيميل_الحساب_الثاني" placeholder="اكتب إيميل الحساب الثاني" disabled />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور (Password)</label>
+              <div class="password-wrapper">
+                <input type="password" id="pass2" class="extra-input" name="باسورد_الحساب_الثاني" placeholder="اكتب كلمة مرور الحساب الثاني" disabled />
+                <button type="button" class="toggle-pass" onclick="togglePassword('pass2')">👁️</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="account-box">
+            <div class="account-box-title">👤 بيانات الحساب الثالث</div>
+            <div class="form-group">
+              <label>إيميل المنصة (Username)</label>
+              <input type="text" class="extra-input" name="إيميل_الحساب_الثالث" placeholder="اكتب إيميل الحساب الثالث" disabled />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور (Password)</label>
+              <div class="password-wrapper">
+                <input type="password" id="pass3" class="extra-input" name="باسورد_الحساب_الثالث" placeholder="اكتب كلمة مرور الحساب الثالث" disabled />
+                <button type="button" class="toggle-pass" onclick="togglePassword('pass3')">👁️</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- قسم الدفع -->
+        <div class="payment-box">
+          <div class="account-box-title">💳 بيانات الدفع</div>
+          <div class="payment-methods">
+            <div class="pay-item">
+              <div class="pay-name">إنستاباي (InstaPay)</div>
+              <div class="pay-num">01010547571</div>
+            </div>
+            <div class="pay-item">
+              <div class="pay-name">فودافون كاش</div>
+              <div class="pay-num">01010547571</div>
+            </div>
+          </div>
+          <button type="button" class="copy-btn" id="copyBtn" onclick="copyNumber()">📋 نسخ الرقم (01010547571)</button>
+
+          <div class="form-group">
+            <label>طريقة الدفع</label>
+            <select name="طريقة_الدفع">
+              <option value="إنستاباي (InstaPay)">إنستاباي (InstaPay)</option>
+              <option value="فودافون كاش">فودافون كاش</option>
+              <option value="الدفع عند الانتهاء (معارف)">الدفع عند الانتهاء</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>الرقم أو حساب إنستاباي اللي حوّلت منه</label>
+            <input type="text" name="بيانات_المحول_منه" placeholder="اكتب الرقم المحول منه (أو اكتب 'بعد الانتهاء')" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <textarea name="ملاحظات" rows="2" placeholder="أي تفاصيل تانية حابب تضيفها..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">تأكيد وإرسال الطلب 🚀</button>
+        <div id="result"></div>
+      </form>
+    </div>
+
+    <!-- شاشة الشكر بعد إرسال الطلب -->
+    <div id="thankYouView" class="thank-you-screen">
+      <div class="success-icon">✅</div>
+      <h2>شكراً لثقتك فينا! 🎉</h2>
+      <p>
+        تم استلام طلبك بنجاح، وبدأنا الشغل على حسابك بالفعل.<br />
+        عشان نأكد الدفع بأسرع وقت، ابعتلنا <strong>سكرين شوت التحويل</strong> على واتساب من الزرار اللي تحت 👇
+      </p>
+      <a id="waLink" href="https://wa.me/201010547571" target="_blank" class="wa-btn">
+        📸 إرسال سكرين شوت التحويل على واتساب
+      </a>
+      <button type="button" class="new-order-btn" onclick="resetToForm()">عمل طلب جديد</button>
+    </div>
+  </div>
+
+  <script>
+    function selectPackage(type) {
+      const singleCard = document.getElementById('singleCard');
+      const friendsCard = document.getElementById('friendsCard');
+      const extraAccounts = document.getElementById('extraAccounts');
+      const extraInputs = document.querySelectorAll('.extra-input');
+      const acc1Title = document.getElementById('acc1Title');
+      const selectedPackage = document.getElementById('selectedPackage');
+
+      if (type === 'friends') {
+        singleCard.classList.remove('active');
+        friendsCard.classList.add('active');
+        extraAccounts.classList.add('show');
+        acc1Title.innerText = '👤 بيانات الحساب الأول';
+        selectedPackage.value = 'عرض الصحاب - 3 حسابات (250ج)';
+
+        extraInputs.forEach(input => {
+          input.disabled = false;
+          input.required = true;
+        });
+      } else {
+        friendsCard.classList.remove('active');
+        singleCard.classList.add('active');
+        extraAccounts.classList.remove('show');
+        acc1Title.innerText = '👤 بيانات الحساب';
+        selectedPackage.value = 'حساب فردي (100ج)';
+
+        extraInputs.forEach(input => {
+          input.disabled = true;
+          input.required = false;
+          input.value = '';
+        });
+      }
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function copyNumber() {
+      navigator.clipboard.writeText('01010547571');
+      const copyBtn = document.getElementById('copyBtn');
+      copyBtn.innerText = '✅ تم نسخ الرقم!';
+      setTimeout(() => {
+        copyBtn.innerText = '📋 نسخ الرقم (01010547571)';
+      }, 2000);
+    }
+
+    function resetToForm() {
+      document.getElementById('thankYouView').classList.remove('show');
+      document.getElementById('mainFormView').style.display = 'block';
+    }
+
+    const form = document.getElementById('orderForm');
+    const result = document.getElementById('result');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.innerText = 'جاري إرسال طلبك... ⏳';
+      result.innerText = '';
+
+      const studentName = document.getElementById('studentName').value;
+      const pkg = document.getElementById('selectedPackage').value;
+
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: json
+        });
+        if (response.status === 200) {
+          // تجهيز رسالة واتساب جاهزة للطالب
+          const waText = encodeURIComponent(`أهلاً، أنا ${studentName}، لسه عامل طلب على الموقع (${pkg}) ودي سكرين شوت التحويل:`);
+          document.getElementById('waLink').href = `https://wa.me/201010547571?text=${waText}`;
+
+          // إخفاء الفورم وإظهار شاشة الشكر
+          document.getElementById('mainFormView').style.display = 'none';
+          document.getElementById('thankYouView').classList.add('show');
+
+          form.reset();
+          selectPackage('single');
+        } else {
+          result.style.color = '#f87171';
+          result.innerText = '❌ حصل خطأ أثناء الإرسال، حاول تاني.';
+        }
+      } catch (error) {
+        result.style.color = '#f87171';
+        result.innerText = '❌ تأكد من اتصالك بالإنترنت وحاول تاني.';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'تأكيد وإرسال الطلب 🚀';
+      }
+    });
+  </script>
+</body>
+</html>
