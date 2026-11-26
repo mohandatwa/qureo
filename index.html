@@ -814,6 +814,8 @@
   </div>
 
   <script>
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzF-EZGXwwVosfa0eFsNT2SXrblueOHRty9S2y-dGra844_LqtqmpXo1pER2_3SRmwP/exec';
+
     function selectPackage(type) {
       const singleCard = document.getElementById('singleCard');
       const friendsCard = document.getElementById('friendsCard');
@@ -887,11 +889,22 @@
       const json = JSON.stringify(object);
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        // الإرسال لـ Google Sheets و Web3Forms في نفس الوقت
+        const sheetRequest = fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: json
+        }).catch(() => {});
+
+        const web3Request = fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: json
         });
+
+        const [, response] = await Promise.all([sheetRequest, web3Request]);
+
         if (response.status === 200) {
           const waText = encodeURIComponent(`أهلاً، أنا ${studentName}، لسه عامل طلب على الموقع (${pkg}) ودي سكرين شوت التحويل:`);
           document.getElementById('waLink').href = `https://wa.me/201010547571?text=${waText}`;
