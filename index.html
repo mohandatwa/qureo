@@ -15,28 +15,440 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       min-height: 100vh;
       background-color: #050811;
       background-image:
-        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 88% 25%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(117, 107, 238, 0.18) 0%, transparent 48%);
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.1) 0%, transparent 36%),
+        radial-gradient(circle at 50% 80%, rgba(117, 107, 238, 0.14) 0%, transparent 45%);
       color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* ================= Navbar ================= */
+    .navbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding: 0 16px;
+      margin-bottom: 10px;
+    }
+
+    .navbar {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: rgba(13, 19, 35, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    /* ================= Hero Section ================= */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 54px 18px 42px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 26px;
+      font-size: 15.5px;
+      color: #94a3b8;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
       align-items: center;
-      padding: 28px 16px 86px;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(99, 102, 241, 0.42);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      text-decoration: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #10b981;
+      transform: translateY(-2px);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: rgba(13, 19, 35, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* ================= Marquee Strip ================= */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.75);
+      border-top: 1px solid rgba(56, 189, 248, 0.16);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+      padding: 12px 0;
+      margin: 18px 0 48px;
+      direction: ltr;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 26px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      direction: rtl;
+    }
+
+    .marquee-dot {
+      color: #38bdf8;
+      font-size: 16px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= Proof of Work Section ================= */
+    .section {
+      max-width: 960px;
+      margin: 0 auto 64px;
+      padding: 0 18px;
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      justify-items: center;
+    }
+
+    .proof-card {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(13, 19, 35, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .proof-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.16);
+    }
+
+    .proof-img-wrap {
+      position: relative;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .proof-img-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .proof-card:hover .proof-img-wrap img {
+      transform: scale(1.02);
+    }
+
+    .proof-caption {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .proof-caption strong {
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .proof-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 17, 0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 88vh;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(30, 41, 59, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* ================= Order Form Container ================= */
+    .order-section {
+      padding: 10px 16px 60px;
+      display: flex;
+      justify-content: center;
     }
 
     .container {
-      background: rgba(13, 19, 35, 0.82);
+      background: rgba(13, 19, 35, 0.84);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       padding: 34px 24px 26px;
       border-radius: 26px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       box-shadow:
         0 25px 60px rgba(0, 0, 0, 0.7),
         0 0 40px rgba(56, 189, 248, 0.06),
@@ -62,43 +474,16 @@
       margin-bottom: 22px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.12);
-    }
-
-    .header h1 {
-      font-size: 27px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .header h1 span {
-      display: block;
-      font-size: 33px;
+    .header h2 {
+      font-size: 25px;
       font-weight: 900;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
 
     .header p {
       font-size: 13.5px;
       color: #94a3b8;
-      line-height: 1.6;
     }
 
     .delivery-pill {
@@ -111,37 +496,6 @@
       border: 1px solid rgba(16, 185, 129, 0.25);
       padding: 3px 12px;
       border-radius: 999px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .feature-item {
-      background: rgba(30, 41, 59, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 12px 6px;
-      text-align: center;
-      font-size: 12px;
-      color: #e2e8f0;
-      font-weight: 700;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .feature-item:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-    }
-
-    .feature-item span {
-      display: block;
-      font-size: 20px;
-      margin-bottom: 4px;
     }
 
     .section-header {
@@ -528,83 +882,6 @@
       gap: 5px;
     }
 
-    .support-banner {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .support-banner-text {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .support-banner-text strong {
-      display: block;
-      color: #ffffff;
-      font-size: 13px;
-    }
-
-    .support-banner-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(90deg, #10b981, #059669);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .support-banner-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
-    }
-
-    .floating-support {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 999;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .floating-support:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
-    }
-
-    .floating-support svg {
-      width: 20px;
-      height: 20px;
-      fill: #ffffff;
-      flex-shrink: 0;
-    }
-
     #result {
       margin-top: 14px;
       text-align: center;
@@ -690,206 +967,411 @@
       color: #fff;
       border-color: #94a3b8;
     }
+
+    /* ================= Footer ================= */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(7, 11, 20, 0.9);
+      padding: 34px 18px 88px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 6px;
+      max-width: 340px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      color: #38bdf8;
+    }
+
+    .footer-copy {
+      max-width: 960px;
+      margin: 22px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* ================= Floating WhatsApp with Red Badge ================= */
+    .floating-support {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .floating-support:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    .floating-support svg {
+      width: 20px;
+      height: 20px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #050811;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 34px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div id="mainFormView">
-      <div class="header">
-        <div class="badge">لطلاب أولى وتانية ثانوي 🇪🇬</div>
-        <h1>
-          تقفيل شباتر منصة
-          <span>Qureo</span>
-        </h1>
-        <p>إنجاز الـ 42 شابتر بالكامل بدقة 100% وفي أقل من يوم</p>
-        <div class="delivery-pill">⚡ متوسط وقت التسليم: 5 ساعات</div>
-      </div>
 
-      <div class="features">
-        <div class="feature-item">
-          <span>⚡</span>
-          تسليم سريع
-        </div>
-        <div class="feature-item">
-          <span>🎯</span>
-          دقة 100%
-        </div>
-        <div class="feature-item">
-          <span>🔒</span>
-          سرية تامة
-        </div>
-      </div>
+  <!-- الشريط العلوي -->
+  <div class="navbar-wrap">
+    <nav class="navbar">
+      <a href="#home" class="brand">
+        <span class="brand-icon">⚡</span>
+        <span>Qureo Pro</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#proof">إثباتات الشغل</a></li>
+        <li><a href="#order">الباقات والطلب</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <a href="#order" class="nav-cta">اطلب باقتك 🚀</a>
+    </nav>
+  </div>
 
-      <form id="orderForm">
-        <input type="hidden" name="access_key" value="a36a66e5-dd81-4465-ae4a-797a644572b3" />
-        <input type="hidden" name="subject" value="طلب جديد - خدمة Qureo" />
-        <input type="hidden" name="الباقة" id="selectedPackage" value="حساب فردي (80ج)" />
-
-        <div class="section-header">
-          <span class="section-title">اختار الباقة المناسبة ليك:</span>
-          <span class="offer-pill">🔥 خصم لفترة محدودة</span>
-        </div>
-
-        <div class="prices">
-          <div class="price-card active" id="singleCard" onclick="selectPackage('single')">
-            <div class="save-tag single-tag">خصم 20%</div>
-            <h3>حساب فردي</h3>
-            <div class="price-wrap">
-              <div class="amount">80 ج</div>
-              <span class="old-price">100 ج</span>
-            </div>
-            <div class="desc">حساب واحد (شخصي)</div>
-          </div>
-          <div class="price-card friends-card" id="friendsCard" onclick="selectPackage('friends')">
-            <div class="save-tag">الأوفر 🔥 خصم 50 ج</div>
-            <h3>عرض الصحاب</h3>
-            <div class="price-wrap">
-              <div class="amount">200 ج</div>
-              <span class="old-price">250 ج</span>
-            </div>
-            <div class="desc">3 حسابات (67 ج للفرد)</div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>اسم الطالب (صاحب الطلب)</label>
-          <input type="text" id="studentName" name="الاسم" placeholder="مثال: أحمد محمد" required />
-        </div>
-
-        <div class="form-group">
-          <label>رقم الواتساب للتواصل</label>
-          <input type="tel" name="رقم_الواتساب" placeholder="01xxxxxxxxx" required />
-        </div>
-
-        <div class="account-box">
-          <div class="account-box-title" id="acc1Title">👤 بيانات الحساب</div>
-          <div class="form-group">
-            <label>إيميل المنصة (Username)</label>
-            <input type="text" name="إيميل_الحساب_الأول" placeholder="اكتب الإيميل الموحد أو اسم المستخدم" required />
-          </div>
-          <div class="form-group">
-            <label>كلمة المرور (Password)</label>
-            <div class="password-wrapper">
-              <input type="password" id="pass1" name="باسورد_الحساب_الأول" placeholder="اكتب كلمة المرور" required />
-              <button type="button" class="toggle-pass" onclick="togglePassword('pass1')" title="إظهار/إخفاء">👁️</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="extra-accounts" id="extraAccounts">
-          <div class="account-box" style="border-color: rgba(16, 185, 129, 0.25);">
-            <div class="account-box-title" style="color: #34d399;">👤 بيانات الحساب الثاني</div>
-            <div class="form-group">
-              <label>إيميل المنصة (Username)</label>
-              <input type="text" class="extra-input" name="إيميل_الحساب_الثاني" placeholder="اكتب إيميل الحساب الثاني" disabled />
-            </div>
-            <div class="form-group">
-              <label>كلمة المرور (Password)</label>
-              <div class="password-wrapper">
-                <input type="password" id="pass2" class="extra-input" name="باسورد_الحساب_الثاني" placeholder="اكتب كلمة مرور الحساب الثاني" disabled />
-                <button type="button" class="toggle-pass" onclick="togglePassword('pass2')" title="إظهار/إخفاء">👁️</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="account-box" style="border-color: rgba(16, 185, 129, 0.25);">
-            <div class="account-box-title" style="color: #34d399;">👤 بيانات الحساب الثالث</div>
-            <div class="form-group">
-              <label>إيميل المنصة (Username)</label>
-              <input type="text" class="extra-input" name="إيميل_الحساب_الثالث" placeholder="اكتب إيميل الحساب الثالث" disabled />
-            </div>
-            <div class="form-group">
-              <label>كلمة المرور (Password)</label>
-              <div class="password-wrapper">
-                <input type="password" id="pass3" class="extra-input" name="باسورد_الحساب_الثالث" placeholder="اكتب كلمة مرور الحساب الثالث" disabled />
-                <button type="button" class="toggle-pass" onclick="togglePassword('pass3')" title="إظهار/إخفاء">👁️</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="payment-box">
-          <div class="account-box-title">💳 بيانات الدفع</div>
-          <div class="payment-methods">
-            <div class="pay-item">
-              <div>
-                <span class="pay-badge instapay">InstaPay</span>
-                <div class="pay-name">إنستاباي</div>
-                <div class="pay-num">01010547571</div>
-              </div>
-              <div class="pay-actions">
-                <a href="https://ipn.eg/S/mohandashraf00/instapay/8GLxnn" target="_blank" rel="noopener noreferrer" class="pay-direct-btn instapay-btn">🔗 الدفع المباشر</a>
-                <button type="button" class="mini-copy-btn" onclick="copyNum(this)">📋 نسخ الرقم</button>
-              </div>
-            </div>
-            <div class="pay-item">
-              <div>
-                <span class="pay-badge vodafone">Vodafone Cash</span>
-                <div class="pay-name">فودافون كاش</div>
-                <div class="pay-num">01010547571</div>
-              </div>
-              <div class="pay-actions">
-                <a href="http://vf.eg/vfcash?id=mt&qrId=Ez5i0z" target="_blank" rel="noopener noreferrer" class="pay-direct-btn vodafone-btn">🔗 الدفع المباشر</a>
-                <button type="button" class="mini-copy-btn" onclick="copyNum(this)">📋 نسخ الرقم</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>طريقة الدفع</label>
-            <select name="طريقة_الدفع">
-              <option value="Vodafone Cash - فودافون كاش">Vodafone Cash - فودافون كاش</option>
-              <option value="InstaPay - انستا باي">InstaPay - انستا باي</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>الرقم أو حساب إنستاباي اللي حوّلت منه</label>
-            <input type="text" name="بيانات_المحول_منه" placeholder="مثال: 010xxxxxxxx أو username@instapay" required />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>ملاحظات إضافية (اختياري)</label>
-          <textarea name="ملاحظات" rows="2" placeholder="أي تفاصيل تانية حابب تضيفها..."></textarea>
-        </div>
-
-        <button type="submit" id="submitBtn" class="submit-btn">تأكيد وإرسال الطلب 🚀</button>
-        <div id="result"></div>
-
-        <div class="trust-footer">
-          <span>🛡️ آمن 100%</span>
-          <span>⚡ دعم فني سريع</span>
-          <span>✅ تسليم مضمون</span>
-        </div>
-
-        <div class="support-banner">
-          <div class="support-banner-text">
-            <strong>عندك استفسار أو محتاج مساعدة؟</strong>
-            تواصل مع الدعم الفني مباشرة على واتساب
-          </div>
-          <a href="https://wa.me/201010547571?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%82%D9%81%D9%8A%D9%84%20%D9%85%D9%86%D8%B5%D8%A9%20Qureo" target="_blank" rel="noopener noreferrer" class="support-banner-btn">
-            💬 تواصل معنا
-          </a>
-        </div>
-      </form>
+  <!-- الواجهة الترحيبية -->
+  <header id="home" class="hero">
+    <div class="badge">لطلاب أولى وتانية ثانوي في مصر 🇪🇬</div>
+    <h1>
+      قفّل الـ 42 شابتر على منصة
+      <span>Qureo</span>
+      بدقة 100%
+    </h1>
+    <p>
+      وفّر وقتك للمذاكرة وسيب علينا تقفيل المنصة بالكامل بالـ 210 ألماسة في أقل من يوم، بأسعار رمزية وسرية تامة لحسابك.
+    </p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">احجز باقتك الآن ⚡</a>
+      <a href="https://wa.me/201010547571?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%82%D9%81%D9%8A%D9%84%20%D9%85%D9%86%D8%B5%D8%A9%20Qureo" target="_blank" rel="noopener noreferrer" class="btn-secondary">💬 كلمنا على واتساب</a>
     </div>
 
-    <div id="thankYouView" class="thank-you-screen">
-      <div class="success-icon">✅</div>
-      <h2>شكراً لثقتك فينا! 🎉</h2>
-      <p>
-        تم استلام طلبك بنجاح، وبدأنا الشغل على حسابك بالفعل.<br />
-        عشان نأكد الدفع بأسرع وقت، ابعتلنا <strong>سكرين شوت التحويل</strong> على واتساب من الزرار اللي تحت 👇
-      </p>
-      <a id="waLink" href="https://wa.me/201010547571" target="_blank" class="whatsapp-btn">
-        📸 إرسال سكرين شوت التحويل على واتساب
-      </a>
-      <button type="button" class="new-order-btn" onclick="resetToForm()">عمل طلب جديد</button>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">دقة ومراجعة كاملة قبل التسليم</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5 ساعات</div>
+        <div class="stat-label">متوسط وقت تسليم الحساب</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">42 / 42</div>
+        <div class="stat-label">شابتر + 210 ألماسة بالكامل</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط المميزات المتحرك -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item">⚡ تسليم سريع في أقل من يوم <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">🎯 تقفيل 42/42 شابتر و 210/210 ألماسة <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">🔒 سرية تامة لبيانات حسابك <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">🔥 عرض الصحاب: 3 حسابات بـ 200ج فقط <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">💳 دفع فودافون كاش وإنستاباي <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">⚡ تسليم سريع في أقل من يوم <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">🎯 تقفيل 42/42 شابتر و 210/210 ألماسة <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">🔒 سرية تامة لبيانات حسابك <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">🔥 عرض الصحاب: 3 حسابات بـ 200ج فقط <span class="marquee-dot">•</span></div>
+      <div class="marquee-item">💳 دفع فودافون كاش وإنستاباي <span class="marquee-dot">•</span></div>
     </div>
   </div>
 
+  <!-- قسم إثباتات الشغل -->
+  <section id="proof" class="section">
+    <div class="sec-head">
+      <div class="sec-tag">✅ إثباتات حقيقية</div>
+      <h2>نتائج حقيقية من شغلنا</h2>
+      <p>لقطات حقيقية لحسابات تم تقفيلها بالكامل مع الحفاظ على خصوصية بيانات الطلاب — اضغط على الصورة لتكبيرها.</p>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card" onclick="openLightbox('proof1.png')">
+        <div class="proof-img-wrap">
+          <img src="proof1.png" alt="تقفيل 42 شابتر و 210 ألماسة على منصة Qureo" />
+        </div>
+        <div class="proof-caption">
+          <strong>حساب تم تسليمه بالكامل ✅</strong>
+          <span class="proof-pill">42/42 شابتر • 210/210 ألماسة</span>
+        </div>
+      </div>
+
+      <!-- لما تضيف صور تانية مستقبلاً (proof2.png مثلاً)، انسخ بلوك الـ proof-card اللي فوق وحطه هنا -->
+    </div>
+  </section>
+
+  <!-- قسم الباقات والفورم -->
+  <section id="order" class="order-section">
+    <div class="container">
+      <div id="mainFormView">
+        <div class="header">
+          <h2>احجز باقتك دلوقتي 🚀</h2>
+          <p>سجّل بياناتك في دقيقة وهنبدأ الشغل على حسابك فوراً</p>
+          <div class="delivery-pill">⚡ متوسط وقت التسليم: 5 ساعات</div>
+        </div>
+
+        <form id="orderForm">
+          <input type="hidden" name="access_key" value="a36a66e5-dd81-4465-ae4a-797a644572b3" />
+          <input type="hidden" name="subject" value="طلب جديد - خدمة Qureo" />
+          <input type="hidden" name="الباقة" id="selectedPackage" value="حساب فردي (80ج)" />
+
+          <div class="section-header">
+            <span class="section-title">اختار الباقة المناسبة ليك:</span>
+            <span class="offer-pill">🔥 خصم لفترة محدودة</span>
+          </div>
+
+          <div class="prices">
+            <div class="price-card active" id="singleCard" onclick="selectPackage('single')">
+              <div class="save-tag single-tag">خصم 20%</div>
+              <h3>حساب فردي</h3>
+              <div class="price-wrap">
+                <div class="amount">80 ج</div>
+                <span class="old-price">100 ج</span>
+              </div>
+              <div class="desc">حساب واحد (شخصي)</div>
+            </div>
+            <div class="price-card friends-card" id="friendsCard" onclick="selectPackage('friends')">
+              <div class="save-tag">الأوفر 🔥 خصم 50 ج</div>
+              <h3>عرض الصحاب</h3>
+              <div class="price-wrap">
+                <div class="amount">200 ج</div>
+                <span class="old-price">250 ج</span>
+              </div>
+              <div class="desc">3 حسابات (67 ج للفرد)</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>اسم الطالب (صاحب الطلب)</label>
+            <input type="text" id="studentName" name="الاسم" placeholder="مثال: أحمد محمد" required />
+          </div>
+
+          <div class="form-group">
+            <label>رقم الواتساب للتواصل</label>
+            <input type="tel" name="رقم_الواتساب" placeholder="01xxxxxxxxx" required />
+          </div>
+
+          <div class="account-box">
+            <div class="account-box-title" id="acc1Title">👤 بيانات الحساب</div>
+            <div class="form-group">
+              <label>إيميل المنصة (Username)</label>
+              <input type="text" name="إيميل_الحساب_الأول" placeholder="اكتب الإيميل الموحد أو اسم المستخدم" required />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور (Password)</label>
+              <div class="password-wrapper">
+                <input type="password" id="pass1" name="باسورد_الحساب_الأول" placeholder="اكتب كلمة المرور" required />
+                <button type="button" class="toggle-pass" onclick="togglePassword('pass1')" title="إظهار/إخفاء">👁️</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="extra-accounts" id="extraAccounts">
+            <div class="account-box" style="border-color: rgba(16, 185, 129, 0.25);">
+              <div class="account-box-title" style="color: #34d399;">👤 بيانات الحساب الثاني</div>
+              <div class="form-group">
+                <label>إيميل المنصة (Username)</label>
+                <input type="text" class="extra-input" name="إيميل_الحساب_الثاني" placeholder="اكتب إيميل الحساب الثاني" disabled />
+              </div>
+              <div class="form-group">
+                <label>كلمة المرور (Password)</label>
+                <div class="password-wrapper">
+                  <input type="password" id="pass2" class="extra-input" name="باسورد_الحساب_الثاني" placeholder="اكتب كلمة مرور الحساب الثاني" disabled />
+                  <button type="button" class="toggle-pass" onclick="togglePassword('pass2')" title="إظهار/إخفاء">👁️</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="account-box" style="border-color: rgba(16, 185, 129, 0.25);">
+              <div class="account-box-title" style="color: #34d399;">👤 بيانات الحساب الثالث</div>
+              <div class="form-group">
+                <label>إيميل المنصة (Username)</label>
+                <input type="text" class="extra-input" name="إيميل_الحساب_الثالث" placeholder="اكتب إيميل الحساب الثالث" disabled />
+              </div>
+              <div class="form-group">
+                <label>كلمة المرور (Password)</label>
+                <div class="password-wrapper">
+                  <input type="password" id="pass3" class="extra-input" name="باسورد_الحساب_الثالث" placeholder="اكتب كلمة مرور الحساب الثالث" disabled />
+                  <button type="button" class="toggle-pass" onclick="togglePassword('pass3')" title="إظهار/إخفاء">👁️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-box">
+            <div class="account-box-title">💳 بيانات الدفع</div>
+            <div class="payment-methods">
+              <div class="pay-item">
+                <div>
+                  <span class="pay-badge instapay">InstaPay</span>
+                  <div class="pay-name">إنستاباي</div>
+                  <div class="pay-num">01010547571</div>
+                </div>
+                <div class="pay-actions">
+                  <a href="https://ipn.eg/S/mohandashraf00/instapay/8GLxnn" target="_blank" rel="noopener noreferrer" class="pay-direct-btn instapay-btn">🔗 الدفع المباشر</a>
+                  <button type="button" class="mini-copy-btn" onclick="copyNum(this)">📋 نسخ الرقم</button>
+                </div>
+              </div>
+              <div class="pay-item">
+                <div>
+                  <span class="pay-badge vodafone">Vodafone Cash</span>
+                  <div class="pay-name">فودافون كاش</div>
+                  <div class="pay-num">01010547571</div>
+                </div>
+                <div class="pay-actions">
+                  <a href="http://vf.eg/vfcash?id=mt&qrId=Ez5i0z" target="_blank" rel="noopener noreferrer" class="pay-direct-btn vodafone-btn">🔗 الدفع المباشر</a>
+                  <button type="button" class="mini-copy-btn" onclick="copyNum(this)">📋 نسخ الرقم</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>طريقة الدفع</label>
+              <select name="طريقة_الدفع">
+                <option value="Vodafone Cash - فودافون كاش">Vodafone Cash - فودافون كاش</option>
+                <option value="InstaPay - انستا باي">InstaPay - انستا باي</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>الرقم أو حساب إنستاباي اللي حوّلت منه</label>
+              <input type="text" name="بيانات_المحول_منه" placeholder="مثال: 010xxxxxxxx أو username@instapay" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ملاحظات إضافية (اختياري)</label>
+            <textarea name="ملاحظات" rows="2" placeholder="أي تفاصيل تانية حابب تضيفها..."></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">تأكيد وإرسال الطلب 🚀</button>
+          <div id="result"></div>
+
+          <div class="trust-footer">
+            <span>🛡️ آمن 100%</span>
+            <span>⚡ دعم فني سريع</span>
+            <span>✅ تسليم مضمون</span>
+          </div>
+        </form>
+      </div>
+
+      <div id="thankYouView" class="thank-you-screen">
+        <div class="success-icon">✅</div>
+        <h2>شكراً لثقتك فينا! 🎉</h2>
+        <p>
+          تم استلام طلبك بنجاح، وبدأنا الشغل على حسابك بالفعل.<br />
+          عشان نأكد الدفع بأسرع وقت، ابعتلنا <strong>سكرين شوت التحويل</strong> على واتساب من الزرار اللي تحت 👇
+        </p>
+        <a id="waLink" href="https://wa.me/201010547571" target="_blank" class="whatsapp-btn">
+          📸 إرسال سكرين شوت التحويل على واتساب
+        </a>
+        <button type="button" class="new-order-btn" onclick="resetToForm()">عمل طلب جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <a href="#home" class="brand">
+          <span class="brand-icon">⚡</span>
+          <span>Qureo Pro</span>
+        </a>
+        <p class="footer-desc">خدمة تقفيل شباتر منصة Qureo لطلاب أولى وتانية ثانوي بدقة 100% وسرعة تسليم وتواصل مباشر.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#proof">إثباتات الشغل</a>
+        <a href="#order">الباقات والطلب</a>
+        <a href="https://wa.me/201010547571" target="_blank" rel="noopener noreferrer">واتساب الدعم</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Qureo Pro — جميع الحقوق محفوظة</div>
+  </footer>
+
+  <!-- نافذة تكبير الصور -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="تكبير الصورة" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- زرار واتساب العائم مع نقطة الإشعار الحمراء -->
   <a href="https://wa.me/201010547571?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%82%D9%81%D9%8A%D9%84%20%D9%85%D9%86%D8%B5%D8%A9%20Qureo" target="_blank" rel="noopener noreferrer" class="floating-support" title="الدعم الفني - واتساب">
+    <span class="notif-dot">1</span>
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M16.002 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.69a12.74 12.74 0 0 0 6.22 1.61h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05A12.73 12.73 0 0 0 16.002 3.2zm0 23.36h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.9 1.01 1.04-3.8-.25-.4a10.56 10.56 0 0 1-1.62-5.66c0-5.84 4.75-10.59 10.59-10.59 2.83 0 5.49 1.1 7.49 3.1a10.52 10.52 0 0 1 3.1 7.49c0 5.84-4.75 10.56-10.65 10.56zm5.81-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.58-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.36-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/>
     </svg>
@@ -898,6 +1380,15 @@
 
   <script>
     const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzF-EZGXwwVosfa0eFsNT2SXrbIueOHRty9S2y-dGra844_LqtqmpXo1pER2_3SRmwP/exec';
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
 
     function selectPackage(type) {
       const singleCard = document.getElementById('singleCard');
