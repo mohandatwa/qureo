@@ -897,7 +897,7 @@
   </a>
 
   <script>
-    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzF-EZGXwwVosfa0eFsNT2SXrblueOHRty9S2y-dGra844_LqtqmpXo1pER2_3SRmwP/exec';
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzF-EZGXwwVosfa0eFsNT2SXrbIueOHRty9S2y-dGra844_LqtqmpXo1pER2_3SRmwP/exec';
 
     function selectPackage(type) {
       const singleCard = document.getElementById('singleCard');
@@ -971,7 +971,6 @@
       const object = Object.fromEntries(formData);
       const json = JSON.stringify(object);
 
-      // تحويل البيانات لصيغة URLSearchParams المضمونة مع Google Apps Script
       const sheetParams = new URLSearchParams();
       for (const [key, value] of formData.entries()) {
         sheetParams.append(key, value);
